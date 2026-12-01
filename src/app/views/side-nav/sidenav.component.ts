@@ -1,15 +1,5 @@
-import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {
-    Case,
-    CaseResourceService,
-    decodeBase64, DoubleDrawerNavigationService,
-    DynamicNavigationRouteProviderService,
-    GroupNavigationConstants, LoggerService,
-    NAE_VIEW_ID_SEGMENT,
-    ViewIdService
-} from '@netgrif/components-core';
-import {filter, take, combineLatest} from "rxjs";
+import {AfterViewInit, Component} from '@angular/core';
+import {NAE_VIEW_ID_SEGMENT, UserService, ViewIdService} from '@netgrif/components-core';
 
 @Component({
     selector: 'app-sidenav',
@@ -23,14 +13,19 @@ import {filter, take, combineLatest} from "rxjs";
         ViewIdService,
     ]
 })
-export class SidenavComponent {
+export class SidenavComponent implements AfterViewInit {
 
     fixed: boolean;
+    shouldShowHiddenMenu: boolean;
 
-    constructor() {
+    constructor(private _userService: UserService) {
         this.fixed = true;
+        this.shouldShowHiddenMenu = false;
     }
 
+    ngAfterViewInit(): any {
+        this.shouldShowHiddenMenu = this._userService.hasAuthority('ADMIN');
+    }
 
     openStatusChanged($event) {
         console.log('Drawer status:');

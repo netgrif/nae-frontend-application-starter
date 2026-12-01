@@ -97,7 +97,9 @@
                         "class": "RoleAssignmentComponent",
                         "from": "@netgrif/components"
                     },
-                    "access": "private",
+                    "access": {
+                        "authority": "ADMIN"
+                    },
                     "navigation": {
                         "icon": "developer_board",
                         "title": "Console",
@@ -113,7 +115,9 @@
                         "class": "WorkflowViewComponent",
                         "from": "@netgrif/components"
                     },
-                    "access": "private",
+                    "access": {
+                        "authority": "ADMIN"
+                    },
                     "navigation": {
                         "icon": "settings",
                         "title": "Workflow",
