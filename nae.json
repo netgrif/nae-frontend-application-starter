@@ -293,7 +293,7 @@
         "dataFields": {
             "defaultNumberFormat": {
                 "decimalSeparator": ",",
-                "groupingSeparator": " ",
+                "groupSeparator": " ",
                 "digitsInfo": "1.2-2"
             }
         },
